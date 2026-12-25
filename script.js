@@ -35,7 +35,11 @@ document.querySelectorAll('[data-service]').forEach(r =>
 
 const links = [...nav.querySelectorAll('a:not(.btn)')];
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const header = $('header');
+const hero = $('#home');
 function onScroll() {
+  const heroBottom = hero.getBoundingClientRect().bottom;
+  header.classList.toggle('is-scrolled', heroBottom <= header.offsetHeight + 2);
   let current = 'home';
   document.querySelectorAll('main section[id]').forEach(s => {
     if (s.getBoundingClientRect().top <= innerHeight * .35) current = s.id;
