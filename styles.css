@@ -1172,3 +1172,49 @@ html { scroll-padding-top: 68px; }
 @media (prefers-reduced-motion: reduce) {
   header { transition: none; }
 }
+
+
+/* Hero bucket: a floating, iridescent glass bubble.
+   Inspired by the portfolio hero's layered glass rim and softbox reflections. */
+.stage { isolation: isolate; }
+.stage::before {
+  inset: 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 19%, rgba(255,255,255,.96) 0%, rgba(255,255,255,.55) 7%, transparent 23%),
+    radial-gradient(ellipse at 72% 83%, rgba(111,205,255,.36), transparent 38%),
+    radial-gradient(circle at 36% 30%, rgba(255,255,255,.64), rgba(195,229,255,.24) 46%, rgba(108,174,246,.22) 74%, rgba(90,145,220,.36) 100%);
+  border: 1px solid rgba(132,185,242,.6);
+  box-shadow: inset 3px 4px 12px rgba(255,255,255,.9),
+    inset -5px -8px 18px rgba(62,120,209,.24),
+    0 22px 48px rgba(42,100,184,.16), 0 0 26px rgba(127,192,255,.18);
+  animation: oozo-bubble-float 7s ease-in-out infinite;
+  pointer-events: none;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 27% 18%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.55) 3%, transparent 11%),
+    radial-gradient(ellipse at 77% 79%, rgba(255,255,255,.8), transparent 16%),
+    conic-gradient(from 215deg, transparent 0deg, rgba(255,255,255,.8) 30deg, transparent 65deg, transparent 145deg, rgba(122,189,255,.65) 185deg, rgba(210,191,255,.45) 210deg, transparent 250deg);
+  -webkit-mask: radial-gradient(circle, transparent 67%, #000 71%, #000 74%, transparent 76%);
+  mask: radial-gradient(circle, transparent 67%, #000 71%, #000 74%, transparent 76%);
+  animation: oozo-bubble-shimmer 9s ease-in-out infinite alternate;
+}
+.stage .par { z-index: 1; }
+.stage .note { z-index: 2; }
+@keyframes oozo-bubble-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.018); }
+}
+@keyframes oozo-bubble-shimmer {
+  0% { transform: translateY(0) rotate(-7deg); opacity: .8; }
+  100% { transform: translateY(-9px) rotate(7deg); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage::before, .stage::after { animation: none; }
+}
