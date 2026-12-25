@@ -774,7 +774,7 @@ footer {
   .mop.cleaning-track img { left: 30%; }
 }
 
-/* Soft water swooshes follow the mop's existing sweep. */
+/* Water trails: soft, drifting strokes beneath the moving mop. */
 .mop-wake {
   position: absolute;
   bottom: 0;
@@ -789,21 +789,33 @@ footer {
 .mop-wake i {
   position: absolute;
   bottom: 8%;
-  left: 3%;
-  width: 72%;
-  height: 34%;
-  border: 2px solid transparent;
-  border-bottom-color: #39a8d7a6;
-  border-radius: 50%;
-  transform: rotate(-12deg);
-  animation: wake-ripple 1.4s ease-out infinite;
+  left: 0;
+  width: 86%;
+  height: 48%;
+  border: 0;
+  border-bottom: 3px solid #51b7dcaa;
+  border-radius: 0 0 55% 65%;
+  filter: blur(.5px);
+  opacity: 0;
+  animation: water-flow 1.15s cubic-bezier(.16,.65,.3,1) infinite;
 }
-.mop-wake i:nth-child(2) { animation-delay: .25s; }
-.mop-wake i:nth-child(3) { animation-delay: .5s; }
-@keyframes wake-ripple {
-  0% { opacity: 0; scale: .65 .7; }
-  25% { opacity: .85; }
-  100% { opacity: 0; scale: 1.35 1.15; }
+.mop-wake i:nth-child(2) {
+  width: 68%;
+  bottom: 17%;
+  border-bottom-width: 2px;
+  animation-delay: -.38s;
+}
+.mop-wake i:nth-child(3) {
+  width: 55%;
+  bottom: 2%;
+  border-bottom-width: 2px;
+  animation-delay: -.76s;
+}
+@keyframes water-flow {
+  0% { opacity: 0; transform: translate(12%, 0) rotate(-8deg) scaleX(.55); }
+  20% { opacity: .8; }
+  55% { opacity: .55; transform: translate(-8%, 4%) rotate(-3deg) scaleX(1); }
+  100% { opacity: 0; transform: translate(-32%, 12%) rotate(5deg) scaleX(1.25); }
 }
 @media (max-width: 860px) {
   .mop-wake { width: 210px; }
