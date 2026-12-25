@@ -1,6 +1,6 @@
-# OZO Cleaning Services website
+# OOZO Cleaning Services website
 
-A single-page responsive website for OZO, a cleaning business in Kampala, Uganda. It is built with plain HTML, CSS and JavaScript, with no framework, AI API or build step. The only external file is the Manrope font from Google Fonts (a system font is used if it can't load).
+A single-page responsive website for OOZO, a cleaning business in Kampala, Uganda. It is built with plain HTML, CSS and JavaScript, with no framework, AI API or build step. The only external file is the Manrope font from Google Fonts (a system font is used if it can't load).
 
 ## Before you publish
 1. In `script.js`, set `WHATSAPP_NUMBER`: 256 followed by your number without the first 0 (07XX XXX XXX becomes 2567XXXXXXXX). The WhatsApp and Call buttons will not work until you do this.
