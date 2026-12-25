@@ -117,3 +117,32 @@ window.addEventListener('scroll', updateHeaderGlass, { passive: true });
 window.addEventListener('resize', updateHeaderGlass);
 window.addEventListener('pageshow', updateHeaderGlass);
 updateHeaderGlass();
+
+
+// Mobile navigation: hide completely on downward scroll; reveal on upward scroll.
+const mobileNav = matchMedia('(max-width: 860px)');
+let lastNavY = Math.max(0, scrollY), navDirection = 0, navTravel = 0;
+function revealMobileNav() {
+  siteHeader.classList.remove('nav-hidden');
+}
+function mobileNavScroll() {
+  const y = Math.max(0, scrollY);
+  const delta = y - lastNavY;
+  lastNavY = y;
+  if (!mobileNav.matches || nav.classList.contains('open') || y < 80) {
+    revealMobileNav(); navTravel = 0; navDirection = 0; return;
+  }
+  if (!delta) return;
+  const direction = Math.sign(delta);
+  if (direction !== navDirection) { navTravel = 0; navDirection = direction; }
+  navTravel += Math.abs(delta);
+  if (navTravel >= 12) {
+    siteHeader.classList.toggle('nav-hidden', direction > 0);
+    navTravel = 0;
+  }
+}
+addEventListener('scroll', mobileNavScroll, { passive: true });
+addEventListener('resize', () => { revealMobileNav(); lastNavY = Math.max(0, scrollY); });
+addEventListener('pageshow', () => { revealMobileNav(); lastNavY = Math.max(0, scrollY); });
+menu.addEventListener('click', revealMobileNav);
+siteHeader.addEventListener('focusin', revealMobileNav);
