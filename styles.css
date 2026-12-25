@@ -931,3 +931,12 @@ footer {
 @media (max-width: 860px) {
   .steps ol { row-gap: 42px; }
 }
+
+/* Mobile: seal the slideshow-to-footer seam without changing desktop. */
+@media (max-width: 860px) {
+  .slides { display: block; margin-bottom: 0; }
+  .slides img { display: block; width: 100%; }
+  .slides::after { bottom: -2px; pointer-events: none; }
+  .slides + footer { margin-top: 0; }
+  main:has(> .slides:last-child) + footer { margin-top: -2px; position: relative; }
+}
