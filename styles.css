@@ -1043,3 +1043,65 @@ nav > a:not(.btn):hover::after, nav > a.active::after { transform: scaleX(1); }
 @media (prefers-reduced-motion: reduce) {
   .btn::after { display: none; }
 }
+
+
+/* OOZO navigation: floating, translucent liquid glass. */
+header {
+  background: rgba(242, 247, 255, .52);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  backdrop-filter: blur(24px) saturate(175%);
+  border-bottom: 1px solid rgba(163, 189, 229, .38);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 5px 22px rgba(13,31,60,.07);
+}
+header .nav { min-height: 76px; }
+header nav .btn {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #193b79, #10264f) padding-box;
+  color: #fff;
+  box-shadow: inset 0 1px 1px #ffffff70, 0 4px 14px #1557d62e;
+}
+header nav .btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--quote-angle, 0deg), #91c8ff, #3669dd 25%, #a7e6ff 48%, #3459b0 72%, #91c8ff);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: .65;
+  pointer-events: none;
+  transition: opacity .25s;
+}
+@property --quote-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes quote-border-flow { to { --quote-angle: 360deg; } }
+header nav .btn:hover, header nav .btn:focus-visible {
+  background: linear-gradient(145deg, #244f98, #132e60) padding-box;
+  box-shadow: inset 0 1px 2px #ffffff70, 0 0 18px #4c91ff80, 0 5px 24px #1557d64d;
+}
+header nav .btn:hover::before, header nav .btn:focus-visible::before {
+  opacity: 1;
+  animation: quote-border-flow 2s linear infinite;
+}
+@media (max-width: 860px) {
+  header .nav { min-height: 66px; }
+  header nav {
+    background: rgba(242, 247, 255, .88);
+    -webkit-backdrop-filter: blur(24px) saturate(175%);
+    backdrop-filter: blur(24px) saturate(175%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  header nav .btn:hover::before, header nav .btn:focus-visible::before { animation: none; }
+}
