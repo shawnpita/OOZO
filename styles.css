@@ -898,3 +898,36 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .steps li { transition: none; }
 }
+
+/* Booking cards: translucent glass with overlapping step medallions. */
+.steps ol {
+  margin-top: 52px;
+  row-gap: 48px;
+}
+.steps li {
+  overflow: visible;
+  padding: 48px 24px 28px;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(174, 207, 255, .20), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(73, 119, 216, .16), transparent 52%),
+    linear-gradient(145deg, rgba(39, 73, 126, .52), rgba(13, 30, 65, .60));
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.steps li::after {
+  pointer-events: none;
+  opacity: .35;
+}
+.steps li::before {
+  position: absolute;
+  top: 0;
+  left: 24px;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  z-index: 2;
+}
+@media (max-width: 860px) {
+  .steps ol { row-gap: 42px; }
+}
