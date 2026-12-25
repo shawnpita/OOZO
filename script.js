@@ -102,3 +102,18 @@ box.addEventListener('touchend', e => {
 });
 show(0);
 play();
+
+// Restore the navbar divider when the hero leaves the viewport.
+const siteHeader = document.querySelector('header');
+const heroSection = document.querySelector('.hero');
+function updateHeaderGlass() {
+  if (!siteHeader) return;
+  const scrolled = heroSection
+    ? heroSection.getBoundingClientRect().bottom <= siteHeader.offsetHeight
+    : window.scrollY > 8;
+  siteHeader.classList.toggle('nav-scrolled', scrolled);
+}
+window.addEventListener('scroll', updateHeaderGlass, { passive: true });
+window.addEventListener('resize', updateHeaderGlass);
+window.addEventListener('pageshow', updateHeaderGlass);
+updateHeaderGlass();
