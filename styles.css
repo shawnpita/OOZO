@@ -1218,3 +1218,38 @@ html { scroll-padding-top: 68px; }
 @media (prefers-reduced-motion: reduce) {
   .stage::before, .stage::after { animation: none; }
 }
+
+
+/* Hide the entire mobile header, including its glass layer and divider. */
+@media (max-width: 860px) {
+  header {
+    transform: translate3d(0,0,0);
+    transition: transform .28s cubic-bezier(.22,.7,.25,1),
+      background-color .35s ease, border-color .35s ease;
+    will-change: transform;
+  }
+  header.nav-hidden {
+    transform: translate3d(0, calc(-100% - 4px), 0);
+    pointer-events: none;
+  }
+}
+/* Services: centered ambient glow, matching the booking section palette. */
+.services {
+  position: relative;
+  isolation: isolate;
+}
+.services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(57,135,255,.30), transparent 60%),
+    radial-gradient(ellipse at 58% 52%, rgba(220,94,185,.17), transparent 48%);
+  animation: section-ambient-glow 14s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  header { transition: none; }
+  .services::before { animation: none; }
+}
